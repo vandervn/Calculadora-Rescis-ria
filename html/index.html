@@ -3,93 +3,148 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculadora de Rescisão Completa</title>
+    <title>Calculadora de Rescisão e Benefícios</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-slate-50 p-6">
+<body class="bg-gray-50 p-4 md:p-8">
 
-    <div class="max-w-xl mx-auto bg-white p-8 rounded-2xl shadow-xl border border-gray-100">
-        <h1 class="text-3xl font-extrabold text-slate-800 mb-2 text-center">Calculadora Rescisória</h1>
-        <p class="text-slate-500 text-center mb-8">Simulação de demissão sem justa causa</p>
-        
-        <div class="space-y-5">
-            <div>
-                <label class="block text-sm font-semibold text-gray-700 mb-1">Salário Bruto (R$)</label>
-                <input type="number" id="salario" placeholder="Ex: 3000" class="w-full p-3 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition-all">
-            </div>
-
-            <div class="grid grid-cols-2 gap-4">
-                <div>
-                    <label class="block text-sm font-semibold text-gray-700 mb-1">Anos na Empresa</label>
-                    <input type="number" id="anosTrabalhados" placeholder="Ex: 2" class="w-full p-3 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
-                </div>
-                <div>
-                    <label class="block text-sm font-semibold text-gray-700 mb-1">Meses (além dos anos)</label>
-                    <input type="number" id="mesesProporcionais" placeholder="Ex: 4" class="w-full p-3 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
-                </div>
-            </div>
-
-            <div>
-                <label class="block text-sm font-semibold text-gray-700 mb-1">Dias trabalhados no mês atual</label>
-                <input type="number" id="diasTrabalhados" placeholder="Ex: 10" class="w-full p-3 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
-            </div>
-
-            <button onclick="calcular()" class="w-full bg-blue-600 text-white font-bold py-4 rounded-lg hover:bg-blue-700 transform hover:scale-[1.02] active:scale-95 transition-all shadow-md">
-                Calcular Valores Estimados
-            </button>
+    <div class="max-w-4xl mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden border border-gray-100">
+        <div class="bg-slate-900 p-8 text-center text-white">
+            <h1 class="text-3xl font-black tracking-tight">CÁLCULO TRABALHISTA TOTAL</h1>
+            <p class="text-slate-400 mt-2">Rescisão + FGTS + Seguro-Desemprego</p>
         </div>
 
-        <div id="resultado" class="mt-8 hidden animate-fade-in">
-            <div class="bg-blue-50 p-6 rounded-xl border border-blue-100">
-                <h2 class="text-lg font-bold text-blue-900 mb-4 border-b border-blue-200 pb-2">Detalhamento</h2>
-                <div class="space-y-3 text-sm">
-                    <p class="flex justify-between text-slate-600"><span>Saldo de Salário:</span> <span id="resSaldo" class="font-mono font-bold"></span></p>
-                    <p class="flex justify-between text-slate-600"><span>13º Proporcional:</span> <span id="res13" class="font-mono font-bold"></span></p>
-                    <p class="flex justify-between text-slate-600"><span>Férias + 1/3 (Prop.):</span> <span id="resFerias" class="font-mono font-bold"></span></p>
-                    <p class="flex justify-between text-slate-600"><span>Aviso Prévio Indenizado:</span> <span id="resAviso" class="font-mono font-bold"></span></p>
-                    <div class="pt-4 mt-2 border-t border-blue-200">
-                        <p class="flex justify-between text-xl font-black text-blue-700"><span>Total Bruto:</span> <span id="resTotal"></span></p>
+        <div class="p-6 md:p-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="space-y-4">
+                    <h3 class="font-bold text-slate-700 border-b pb-2">Dados do Contrato</h3>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-gray-500">Último Salário Bruto</label>
+                        <input type="number" id="salario" placeholder="R$ 0,00" class="w-full p-3 bg-gray-50 border rounded-xl focus:ring-2 focus:ring-blue-500 outline-none">
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-gray-500">Anos de Casa</label>
+                            <input type="number" id="anos" class="w-full p-3 bg-gray-50 border rounded-xl outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-gray-500">Meses (Proporc.)</label>
+                            <input type="number" id="mesesProp" class="w-full p-3 bg-gray-50 border rounded-xl outline-none">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-gray-500">Total de meses trabalhados (para FGTS)</label>
+                        <input type="number" id="totalMesesGeral" class="w-full p-3 bg-gray-50 border rounded-xl outline-none">
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <h3 class="font-bold text-slate-700 border-b pb-2">Seguro-Desemprego</h3>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-gray-500">Quantas vezes já solicitou?</label>
+                        <select id="vezesSeguro" class="w-full p-3 bg-gray-50 border rounded-xl outline-none">
+                            <option value="1">Nunca solicitei / 1ª vez</option>
+                            <option value="2">2ª vez</option>
+                            <option value="3">3ª vez ou mais</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-gray-500">Dias trabalhados no mês da saída</label>
+                        <input type="number" id="dias" class="w-full p-3 bg-gray-50 border rounded-xl outline-none">
                     </div>
                 </div>
             </div>
-            <p class="text-[10px] text-gray-400 mt-4 text-center leading-tight uppercase tracking-widest font-bold">Aviso: Não inclui descontos de INSS/FGTS ou multas específicas.</p>
+
+            <button onclick="calcularTudo()" class="w-full mt-10 bg-blue-600 text-white font-black py-4 rounded-2xl hover:bg-blue-700 transition-all shadow-xl uppercase tracking-widest text-lg">
+                Calcular Recebíveis Totais
+            </button>
+
+            <div id="resultado" class="mt-12 hidden animate-in fade-in duration-500">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-white p-5 rounded-2xl border-2 border-slate-100 shadow-sm">
+                        <span class="text-[10px] font-black text-blue-600 uppercase">Rescisão Líquida</span>
+                        <p id="resLíquida" class="text-2xl font-bold text-slate-800">R$ 0,00</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border-2 border-slate-100 shadow-sm">
+                        <span class="text-[10px] font-black text-orange-500 uppercase">FGTS + Multa</span>
+                        <p id="resFGTS" class="text-2xl font-bold text-slate-800">R$ 0,00</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border-2 border-slate-100 shadow-sm">
+                        <span class="text-[10px] font-black text-green-600 uppercase">Seguro-Desemprego Total</span>
+                        <p id="resSeguro" class="text-2xl font-bold text-slate-800">R$ 0,00</p>
+                        <p id="detalheSeguro" class="text-[10px] text-gray-500"></p>
+                    </div>
+                </div>
+
+                <div class="mt-8 bg-slate-900 rounded-3xl p-8 text-center text-white">
+                    <h2 class="text-slate-400 uppercase font-bold tracking-widest text-sm mb-2">Montante Total Disponível</h2>
+                    <p id="montanteTotal" class="text-5xl font-black text-green-400">R$ 0,00</p>
+                    <p class="mt-4 text-xs text-slate-500 max-w-md mx-auto">Este valor soma a rescisão que a empresa paga, o saldo de FGTS que você saca e o total de parcelas do seguro que você receberá do governo.</p>
+                </div>
+            </div>
         </div>
     </div>
 
     <script>
-        function calcular() {
-            const salario = parseFloat(document.getElementById('salario').value);
-            const anos = parseInt(document.getElementById('anosTrabalhados').value) || 0;
-            const meses = parseInt(document.getElementById('mesesProporcionais').value) || 0;
-            const dias = parseInt(document.getElementById('diasTrabalhados').value) || 0;
+        function calcularINSS(valor) {
+            if (valor <= 1412) return valor * 0.075;
+            if (valor <= 2666.68) return (valor * 0.09) - 21.18;
+            if (valor <= 4000.03) return (valor * 0.12) - 101.18;
+            if (valor <= 7786.02) return (valor * 0.14) - 181.18;
+            return 908.85;
+        }
 
-            if (!salario) return alert("Insira o salário bruto.");
+        function calcularSeguro(salario) {
+            let valorParcela = 0;
+            if (salario <= 2041.39) {
+                valorParcela = salario * 0.8;
+            } else if (salario <= 3402.65) {
+                valorParcela = 1633.10 + ((salario - 2041.39) * 0.5);
+            } else {
+                valorParcela = 2313.74; // Teto 2024 (aproximado)
+            }
+            return Math.max(valorParcela, 1412); // Nunca menor que o mínimo
+        }
 
-            // 1. Saldo de Salário
+        function calcularTudo() {
+            const salario = parseFloat(document.getElementById('salario').value) || 0;
+            const anos = parseInt(document.getElementById('anos').value) || 0;
+            const mesesProp = parseInt(document.getElementById('mesesProp').value) || 0;
+            const dias = parseInt(document.getElementById('dias').value) || 0;
+            const totalMesesFGTS = parseInt(document.getElementById('totalMesesGeral').value) || 0;
+            const vezesSeguro = document.getElementById('vezesSeguro').value;
+
+            if (salario <= 0) return alert("Informe o salário!");
+
+            // 1. RESCISÃO LÍQUIDA
             const saldoSalario = (salario / 30) * dias;
+            const decimo3 = (salario / 12) * mesesProp;
+            const ferias = ((salario / 12) * mesesProp) * 1.33;
+            const aviso = (salario / 30) * (30 + (anos * 3));
+            const inss = calcularINSS(saldoSalario) + calcularINSS(decimo3);
+            const rescisaoLiquida = (saldoSalario + decimo3 + ferias + aviso) - inss;
 
-            // 2. 13º Proporcional (baseado nos meses do ano atual)
-            const decimoTerceiro = (salario / 12) * meses;
+            // 2. FGTS
+            const saldoFGTS = (salario * 0.08) * totalMesesFGTS;
+            const multa = saldoFGTS * 0.4;
+            const totalFGTS = saldoFGTS + multa;
 
-            // 3. Férias Proporcionais + 1/3
-            const valorFeriasProp = (salario / 12) * meses;
-            const feriasComTerco = valorFeriasProp + (valorFeriasProp / 3);
+            // 3. SEGURO DESEMPREGO
+            const valorParcela = calcularSeguro(salario);
+            let numParcelas = 4; // média padrão
+            if (totalMesesFGTS >= 24) numParcelas = 5;
+            else if (totalMesesFGTS < 12 && vezesSeguro == "1") numParcelas = 0; // Regra simplificada
+            
+            const totalSeguro = valorParcela * numParcelas;
 
-            // 4. Aviso Prévio (30 dias + 3 por ano trabalhado)
-            const diasAviso = 30 + (anos * 3);
-            const avisoPrevio = (salario / 30) * Math.min(diasAviso, 90);
-
-            // Total
-            const total = saldoSalario + decimoTerceiro + feriasComTerco + avisoPrevio;
-
-            // Formatação
-            const fmt = (v) => v.toLocaleString('pt-br', {style: 'currency', currency: 'BRL'});
-
-            document.getElementById('resSaldo').innerText = fmt(saldoSalario);
-            document.getElementById('res13').innerText = fmt(decimoTerceiro);
-            document.getElementById('resFerias').innerText = fmt(feriasComTerco);
-            document.getElementById('resAviso').innerText = fmt(avisoPrevio);
-            document.getElementById('resTotal').innerText = fmt(total);
+            // EXIBIÇÃO
+            const f = (v) => v.toLocaleString('pt-br', {style: 'currency', currency: 'BRL'});
+            
+            document.getElementById('resLíquida').innerText = f(rescisaoLiquida);
+            document.getElementById('resFGTS').innerText = f(totalFGTS);
+            document.getElementById('resSeguro').innerText = f(totalSeguro);
+            document.getElementById('detalheSeguro').innerText = `${numParcelas} parcelas de ${f(valorParcela)}`;
+            document.getElementById('montanteTotal').innerText = f(rescisaoLiquida + totalFGTS + totalSeguro);
 
             document.getElementById('resultado').classList.remove('hidden');
         }
